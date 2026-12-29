@@ -72,7 +72,14 @@ app.post("/api/students", (req, res) => {
 		student: newStudent
 	});
 });
+// Delete student
+app.delete("/api/students/:id", (req, res) => {
+    const id = Number(req.params.id);
 
+    students = students.filter(student => student.id !== id);
+
+    res.json({ message: "Student deleted successfully!" });
+});
 // Start server
 app.listen(PORT, () => {
 	console.log(
